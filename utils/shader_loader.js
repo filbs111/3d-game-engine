@@ -133,6 +133,7 @@ function initShaders(shaderProgs){
 		fisheyeSpecial:["cubemap-fisheye-vs", "cubemap-fisheye-special-fs"],
 
 		fullscreenTexturedDither:["cubemap-fisheye-vs", "fullscreen-fs-dither"],
+		fullscreenTexturedDitherSpecial:["cubemap-fisheye-vs", "fullscreen-fs-dither-special"],
 
 		basicFullscreenGrayscale:["basic-fullscreen-vs", "fullscreen-fs-grayscale"],
 		basicFullscreenFxaa:["basic-fullscreen-vs", "fullscreen-fs-fxaa"],

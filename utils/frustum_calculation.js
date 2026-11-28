@@ -3,6 +3,7 @@
 // should account for perspective shift (eg with centre of perspective 3rd way down screen)
 // support barrel distortion first - pincusion distortion would require more work
 
+//to match shader cubemap-fisheye-fs
 function fisheyeCornerDirection(inputCorner, simpleStrength){
     var sumsq = inputCorner[0]*inputCorner[0] +  inputCorner[1]*inputCorner[1];
     var simpleParabolicZcoord = 1.-simpleStrength*sumsq;
@@ -11,6 +12,21 @@ function fisheyeCornerDirection(inputCorner, simpleStrength){
     return unnormalised;
     //var mag = Math.sqrt(sumsq + simpleParabolicZcoord*simpleParabolicZcoord);
     //return unnormalised.map(xx=>xx/mag); 
+}
+
+//to match shader cubemap-fisheye-special-fs
+function fisheyeCornerDirectionSpecial(inputCorner, uK){
+    var bodge = 1./(1.+uK);
+    var fromCentreSq = inputCorner[0]*inputCorner[0] +  inputCorner[1]*inputCorner[1];
+    var fromCentre = Math.sqrt(fromCentreSq);
+
+    var fromCentreBodge= fromCentre*bodge;
+    fromCentreSq*=bodge*bodge;
+
+    var ang = Math.acos(-uK* fromCentreBodge /Math.sqrt(fromCentreSq+1.)) - Math.atan(1./fromCentreBodge);    
+    var pos3d = [inputCorner[0], inputCorner[1], fromCentre/Math.tan(ang)];
+    
+    return pos3d;
 }
 
 function calculateProjectionMatrixForIntermediateView(screenWidth, screenHeight, simpleStrength, centreOfPerspectiveShiftDown, projMat){
@@ -155,7 +171,47 @@ function calculateLeftRightPanelProjMatrices(screenWidth, screenHeight, simpleSt
 }
 
 
-calculateProjectionMatrixForIntermediateView(0.8, 0.45, 0.1, -0.333, mat4.create());
+//TODO show points used for calculating corners on screen as spheres placed relative to camera, to test that actually are in corners
+// add a similar mode to 2 planel view
+// calculate intermediate frusta smiilarly
+// add shader to sample from these views, which is to cubemap what simple2-panel is to simple distorted cubemap
+
+function calculateProjectionMatrixForIntermediateViewSpecial(){
+    //TODO
+}
+
+//TODO deduplicate/generalise for strength value and function input
+function calculateLeftRightPanelProjMatricesSpecial(screenWidth, screenHeight, specialK, centreOfPerspectiveShiftDown){
+    //TODO define these earlier (defined elsewhere globally)
+    var camParams = {
+        near:0.05,
+        far:20000
+    };
+
+    //bodge input to calculation - switching tilt appears to work... 
+    var topCornerDirectionVecBodge = fisheyeCornerDirectionSpecial([screenWidth, screenHeight * ( -centreOfPerspectiveShiftDown - 1)], specialK);
+    var bottomCornerDirectionVecBodge = fisheyeCornerDirectionSpecial([screenWidth, screenHeight * ( -centreOfPerspectiveShiftDown + 1 )], specialK);
+    //make a perspective matrix using general method. check result matches custom method here.
+    var topCornerDirectionVec2 = fisheyeCornerDirectionSpecial([-screenWidth, screenHeight * ( -centreOfPerspectiveShiftDown - 1)], specialK);
+    var bottomCornerDirectionVec2 = fisheyeCornerDirectionSpecial([-screenWidth, screenHeight * ( -centreOfPerspectiveShiftDown + 1 )], specialK);
+
+    //var projMatGeneralMethod = calculateProjMatFromCorners2(topCornerDirectionVecBodge, topCornerDirectionVec2, bottomCornerDirectionVecBodge, bottomCornerDirectionVec2, camParams.near, camParams.far);
+
+    //make a perspective matrix using general method. check result matches custom method here.
+    var topMid = fisheyeCornerDirectionSpecial([0, screenHeight * ( -centreOfPerspectiveShiftDown - 1)], specialK);
+    var bottomMid = fisheyeCornerDirectionSpecial([0, screenHeight * ( -centreOfPerspectiveShiftDown + 1 )], specialK);
+
+    //NOTE these 2 proje matrices are very similar - calculation mostly repeated.
+    var projMatLeft = calculateProjMatFromCorners2(topCornerDirectionVecBodge, topMid, bottomCornerDirectionVecBodge, bottomMid, camParams.near, camParams.far);
+    var projMatRight = calculateProjMatFromCorners2(topMid, topCornerDirectionVec2, bottomMid, bottomCornerDirectionVec2, camParams.near, camParams.far);
+
+    return {
+        projMatLeft,
+        projMatRight
+    }
+}
+
+//calculateProjectionMatrixForIntermediateView(0.8, 0.45, 0.1, -0.333, mat4.create());
 
 
 function figureOutGlmatrixProjMatrixStuff(){
