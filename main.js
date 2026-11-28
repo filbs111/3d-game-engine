@@ -1149,15 +1149,14 @@ function drawScene(frameTime){
 
         drawObjectFromBuffers(quadBuffers, activeProg);
 
-    } else if (guiParams.camera.fisheyeMapping == "2 panel intermediate"){
+    } else if (["2 panel simple", "2 panel special"].includes(guiParams.camera.fisheyeMapping)){
 
         var vertSizeFromVFov = cameraZoom;
         var horizSizeFromVFov = vertSizeFromVFov * (gl.viewportWidth/ gl.viewportHeight);
 
-        //var projMatrices = calculateLeftRightPanelProjMatrices(horizSizeFromVFov, vertSizeFromVFov, simpleStrengthGlobal, -0.33333);
-    
-        var projMatrices = calculateLeftRightPanelProjMatricesSpecial(horizSizeFromVFov, vertSizeFromVFov, guiParams.camera.specialK, -0.33333);
-
+        var projMatrices = guiParams.camera.fisheyeMapping == "2 panel simple"?
+            calculateLeftRightPanelProjMatrices(horizSizeFromVFov, vertSizeFromVFov, simpleStrengthGlobal, -0.33333):
+            calculateLeftRightPanelProjMatricesSpecial(horizSizeFromVFov, vertSizeFromVFov, guiParams.camera.specialK, -0.33333);
 
         //TODO scale to get 1:1 mapping in centre of screen taking screen resolution and fisheye curvature into account.
 		var intermediate_view_width = 4096;
@@ -1191,11 +1190,11 @@ function drawScene(frameTime){
                 setRttSize( finalOrPenultimateView, gl.viewportWidth, gl.viewportHeight);	//todo stop setting this repeatedly
             }
 
-            //activeProg = shaderPrograms.fullscreenTexturedDither;
-                //simple fisheye sampling from 2 panels happens inside dither shader. TODO make alternative with special mapping
 
-            activeProg = shaderPrograms.fullscreenTexturedDitherSpecial;
-
+            activeProg = guiParams.camera.fisheyeMapping == "2 panel simple"?
+                shaderPrograms.fullscreenTexturedDither:  //simple fisheye sampling from 2 panels happens inside dither shader. 
+                shaderPrograms.fullscreenTexturedDitherSpecial;     //alternative with special mapping
+            
 
             gl.useProgram(activeProg);
             enableDisableAttributes(activeProg);
@@ -1223,11 +1222,12 @@ function drawScene(frameTime){
             gl.uniform2fv(activeProg.uniforms.uInvSize, [ratio*zoom/gl.viewportWidth, zoom/gl.viewportHeight].map(x=>x*2));
             //gl.uniform2f(activeProg.uniforms.uInvSize, 0.001, 0.001);
 
-
-            //gl.uniform1f(activeProg.uniforms.uSimpleStrength, simpleStrengthGlobal);
-            gl.uniform1f(activeProg.uniforms.uK, guiParams.camera.specialK);
-
-
+            if (guiParams.camera.fisheyeMapping == "2 panel simple"){
+                gl.uniform1f(activeProg.uniforms.uSimpleStrength, simpleStrengthGlobal);
+            }else{
+                gl.uniform1f(activeProg.uniforms.uK, guiParams.camera.specialK);
+            }
+            
             drawObjectFromBuffers(panelBuffers, activeProg);
 
 

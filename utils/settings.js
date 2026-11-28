@@ -7,7 +7,7 @@ var guiParams={
     camera:{
         interpolate:true,
         type:"first person",
-        fisheyeMapping: "2 panel intermediate",
+        fisheyeMapping: "2 panel special",
         simpleFisheyeStrength: 0.2,
         thobyK2: 0.75,
         tanKThetaK: 0.75,
@@ -51,7 +51,7 @@ function setupGui(){
     cameraFolder.add(guiParams.camera, "interpolate");
     cameraFolder.add(guiParams.camera, "type", ["first person", "third person", "fixed"]);
 
-    cameraFolder.add(guiParams.camera, "fisheyeMapping", ["off", "1 panel intermediate", "2 panel intermediate", "simple", "stereographic", "equidistant", "equisolid", "thoby", "orthographic", "tan(kθ)", "special"]);
+    cameraFolder.add(guiParams.camera, "fisheyeMapping", ["off", "1 panel intermediate", "2 panel simple", "simple", "stereographic", "equidistant", "equisolid", "thoby", "orthographic", "tan(kθ)", "special", "2 panel special"]);
     //NOTE currently this is mixed up settings for both mapping and intermediates - all bar 1st 3 use cubemaps
     //fisheye strength values that apply to different fisheye types are controlled separately here.
     
