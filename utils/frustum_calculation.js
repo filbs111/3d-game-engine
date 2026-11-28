@@ -141,33 +141,7 @@ function calculateProjectionMatrixForIntermediateView(screenWidth, screenHeight,
 
 
 function calculateLeftRightPanelProjMatrices(screenWidth, screenHeight, simpleStrength, centreOfPerspectiveShiftDown){
-    //TODO define these earlier (defined elsewhere globally)
-    var camParams = {
-        near:0.05,
-        far:20000
-    };
-
-    //bodge input to calculation - switching tilt appears to work... 
-    var topCornerDirectionVecBodge = fisheyeCornerDirection([screenWidth, screenHeight * ( -centreOfPerspectiveShiftDown - 1)], simpleStrength);
-    var bottomCornerDirectionVecBodge = fisheyeCornerDirection([screenWidth, screenHeight * ( -centreOfPerspectiveShiftDown + 1 )], simpleStrength);
-    //make a perspective matrix using general method. check result matches custom method here.
-    var topCornerDirectionVec2 = fisheyeCornerDirection([-screenWidth, screenHeight * ( -centreOfPerspectiveShiftDown - 1)], simpleStrength);
-    var bottomCornerDirectionVec2 = fisheyeCornerDirection([-screenWidth, screenHeight * ( -centreOfPerspectiveShiftDown + 1 )], simpleStrength);
-
-    //var projMatGeneralMethod = calculateProjMatFromCorners2(topCornerDirectionVecBodge, topCornerDirectionVec2, bottomCornerDirectionVecBodge, bottomCornerDirectionVec2, camParams.near, camParams.far);
-
-    //make a perspective matrix using general method. check result matches custom method here.
-    var topMid = fisheyeCornerDirection([0, screenHeight * ( -centreOfPerspectiveShiftDown - 1)], simpleStrength);
-    var bottomMid = fisheyeCornerDirection([0, screenHeight * ( -centreOfPerspectiveShiftDown + 1 )], simpleStrength);
-
-    //NOTE these 2 proje matrices are very similar - calculation mostly repeated.
-    var projMatLeft = calculateProjMatFromCorners2(topCornerDirectionVecBodge, topMid, bottomCornerDirectionVecBodge, bottomMid, camParams.near, camParams.far);
-    var projMatRight = calculateProjMatFromCorners2(topMid, topCornerDirectionVec2, bottomMid, bottomCornerDirectionVec2, camParams.near, camParams.far);
-
-    return {
-        projMatLeft,
-        projMatRight
-    }
+    return calculateLeftRightPanelProjMatricesGeneral(screenWidth, screenHeight, simpleStrength, fisheyeCornerDirection, centreOfPerspectiveShiftDown);
 }
 
 
@@ -182,6 +156,10 @@ function calculateProjectionMatrixForIntermediateViewSpecial(){
 
 //TODO deduplicate/generalise for strength value and function input
 function calculateLeftRightPanelProjMatricesSpecial(screenWidth, screenHeight, specialK, centreOfPerspectiveShiftDown){
+    return calculateLeftRightPanelProjMatricesGeneral(screenWidth, screenHeight, specialK, fisheyeCornerDirectionSpecial, centreOfPerspectiveShiftDown);
+}
+
+function calculateLeftRightPanelProjMatricesGeneral(screenWidth, screenHeight, tuningVariable, cornerDirectionFunc, centreOfPerspectiveShiftDown){
     //TODO define these earlier (defined elsewhere globally)
     var camParams = {
         near:0.05,
@@ -189,17 +167,17 @@ function calculateLeftRightPanelProjMatricesSpecial(screenWidth, screenHeight, s
     };
 
     //bodge input to calculation - switching tilt appears to work... 
-    var topCornerDirectionVecBodge = fisheyeCornerDirectionSpecial([screenWidth, screenHeight * ( -centreOfPerspectiveShiftDown - 1)], specialK);
-    var bottomCornerDirectionVecBodge = fisheyeCornerDirectionSpecial([screenWidth, screenHeight * ( -centreOfPerspectiveShiftDown + 1 )], specialK);
+    var topCornerDirectionVecBodge = cornerDirectionFunc([screenWidth, screenHeight * ( -centreOfPerspectiveShiftDown - 1)], tuningVariable);
+    var bottomCornerDirectionVecBodge = cornerDirectionFunc([screenWidth, screenHeight * ( -centreOfPerspectiveShiftDown + 1 )], tuningVariable);
     //make a perspective matrix using general method. check result matches custom method here.
-    var topCornerDirectionVec2 = fisheyeCornerDirectionSpecial([-screenWidth, screenHeight * ( -centreOfPerspectiveShiftDown - 1)], specialK);
-    var bottomCornerDirectionVec2 = fisheyeCornerDirectionSpecial([-screenWidth, screenHeight * ( -centreOfPerspectiveShiftDown + 1 )], specialK);
+    var topCornerDirectionVec2 = cornerDirectionFunc([-screenWidth, screenHeight * ( -centreOfPerspectiveShiftDown - 1)], tuningVariable);
+    var bottomCornerDirectionVec2 = cornerDirectionFunc([-screenWidth, screenHeight * ( -centreOfPerspectiveShiftDown + 1 )], tuningVariable);
 
     //var projMatGeneralMethod = calculateProjMatFromCorners2(topCornerDirectionVecBodge, topCornerDirectionVec2, bottomCornerDirectionVecBodge, bottomCornerDirectionVec2, camParams.near, camParams.far);
 
     //make a perspective matrix using general method. check result matches custom method here.
-    var topMid = fisheyeCornerDirectionSpecial([0, screenHeight * ( -centreOfPerspectiveShiftDown - 1)], specialK);
-    var bottomMid = fisheyeCornerDirectionSpecial([0, screenHeight * ( -centreOfPerspectiveShiftDown + 1 )], specialK);
+    var topMid = cornerDirectionFunc([0, screenHeight * ( -centreOfPerspectiveShiftDown - 1)], tuningVariable);
+    var bottomMid = cornerDirectionFunc([0, screenHeight * ( -centreOfPerspectiveShiftDown + 1 )], tuningVariable);
 
     //NOTE these 2 proje matrices are very similar - calculation mostly repeated.
     var projMatLeft = calculateProjMatFromCorners2(topCornerDirectionVecBodge, topMid, bottomCornerDirectionVecBodge, bottomMid, camParams.near, camParams.far);
@@ -210,6 +188,7 @@ function calculateLeftRightPanelProjMatricesSpecial(screenWidth, screenHeight, s
         projMatRight
     }
 }
+
 
 //calculateProjectionMatrixForIntermediateView(0.8, 0.45, 0.1, -0.333, mat4.create());
 
