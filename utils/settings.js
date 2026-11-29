@@ -13,6 +13,9 @@ var guiParams={
         tanKThetaK: 0.75,
         specialK: 0.75,
         zoom: .9,
+        centrePerspectiveShift:0.3,    //shift centre of perspective upwards from centre of screen. 1 means centre of perspective at top of screen.
+                                    //0.3333 results in centre of perspective 1/3 way down screen, recommended eye level for a hung painting, seems cuts off too much of sky
+                                    //~0.305 = (phi+1)/2 is about golden ratio - ratio of screen below horizon to above horizon is phi.
         car4Cam:{
             height:1.55,
             behind:3.1
@@ -62,6 +65,7 @@ function setupGui(){
 
     cameraFolder.add(guiParams.camera, "zoom", .4, 2, .05);
 
+    cameraFolder.add(guiParams.camera, "centrePerspectiveShift", -0.33, 0.33, .03);
 
     var car4CamFolder = cameraFolder.addFolder("car4Cam");3
     car4CamFolder.add(guiParams.camera.car4Cam, "height", .1, 5, .05);

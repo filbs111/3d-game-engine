@@ -1088,7 +1088,7 @@ function drawScene(frameTime){
 
         var vertSizeFromVFov = cameraZoom;
         var horizSizeFromVFov = vertSizeFromVFov * (gl.viewportWidth/ gl.viewportHeight);
-        calculateProjectionMatrixForIntermediateView(horizSizeFromVFov, vertSizeFromVFov, simpleStrengthGlobal, -0.33333, pMatrix);
+        calculateProjectionMatrixForIntermediateView(horizSizeFromVFov, vertSizeFromVFov, simpleStrengthGlobal, -guiParams.camera.centrePerspectiveShift, pMatrix);
 
         // draw to rttView
 
@@ -1137,7 +1137,7 @@ function drawScene(frameTime){
         var ratio = gl.viewportWidth/gl.viewportHeight;
         gl.uniform2f(activeProg.uniforms.uScaleXy, ratio*zoom, zoom);   //TODO apply zoom factor, (inverted?) screen dimens
         //gl.uniform2f(activeProg.uniforms.uScaleXy, 0.5,0.5);
-        gl.uniform2f(activeProg.uniforms.uOffsetXy, 0, -0.3333);
+        gl.uniform2f(activeProg.uniforms.uOffsetXy, 0, - guiParams.camera.centrePerspectiveShift);
 
 
         //for dithering
@@ -1155,8 +1155,8 @@ function drawScene(frameTime){
         var horizSizeFromVFov = vertSizeFromVFov * (gl.viewportWidth/ gl.viewportHeight);
 
         var projMatrices = guiParams.camera.fisheyeMapping == "2 panel simple"?
-            calculateLeftRightPanelProjMatrices(horizSizeFromVFov, vertSizeFromVFov, simpleStrengthGlobal, -0.33333):
-            calculateLeftRightPanelProjMatricesSpecial(horizSizeFromVFov, vertSizeFromVFov, guiParams.camera.specialK, -0.33333);
+            calculateLeftRightPanelProjMatrices(horizSizeFromVFov, vertSizeFromVFov, simpleStrengthGlobal, -guiParams.camera.centrePerspectiveShift):
+            calculateLeftRightPanelProjMatricesSpecial(horizSizeFromVFov, vertSizeFromVFov, guiParams.camera.specialK, -guiParams.camera.centrePerspectiveShift);
 
         //TODO scale to get 1:1 mapping in centre of screen taking screen resolution and fisheye curvature into account.
 		var intermediate_view_width = 4096;
@@ -1215,8 +1215,7 @@ function drawScene(frameTime){
             var ratio = gl.viewportWidth/gl.viewportHeight;
             gl.uniform2f(activeProg.uniforms.uScaleXy, ratio*zoom, zoom);   //TODO apply zoom factor, (inverted?) screen dimens
             //gl.uniform2f(activeProg.uniforms.uScaleXy, 0.5,0.5);
-            gl.uniform2f(activeProg.uniforms.uOffsetXy, 0, -0.3333);
-
+            gl.uniform2f(activeProg.uniforms.uOffsetXy, 0, -guiParams.camera.centrePerspectiveShift);
 
             //for dithering
             gl.uniform2fv(activeProg.uniforms.uInvSize, [ratio*zoom/gl.viewportWidth, zoom/gl.viewportHeight].map(x=>x*2));
@@ -1229,7 +1228,6 @@ function drawScene(frameTime){
             }
             
             drawObjectFromBuffers(panelBuffers, activeProg);
-
 
             gl.enable(gl.CULL_FACE);
         }
@@ -1268,7 +1266,7 @@ function drawScene(frameTime){
         var vFov = 2* Math.atan(cameraZoom) * 180/Math.PI;
 
         mat4.perspective(vFov, gl.viewportWidth/ gl.viewportHeight, camParams.near, camParams.far, pMatrix); 
-        pMatrix[9]=-0.3333;       //shift centre of perspective one third up from centre to top of screen (so is 1/3 down screen top to bottom)
+        pMatrix[9]=-guiParams.camera.centrePerspectiveShift;       //shift centre of perspective one third up from centre to top of screen (so is 1/3 down screen top to bottom)
 
         drawSingleScene(unmirroredCameraMat, true, eyeMat, thirdPersonCameraMat, neckMat, upperTorsoMat, torsoMatrix, boxRotation, frameTime, armRotationAdjustment, interpolationFactor, legSettings);
         gl.clear(gl.DEPTH_BUFFER_BIT);
