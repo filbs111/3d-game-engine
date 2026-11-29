@@ -162,6 +162,7 @@ var overlaydisplay = (function(){
             var speedMph = -2.236936 * carInfo2.velInCarFrame[1];    //m/s to miles per hour
 
             drawSpeedo(100, 300, 70, -0.6, Math.PI + 1.2, 201, 20, speedMph);
+            drawWheelAndPedals(carInfo2.steeringAngle * 10, carInfo2.brakePedal, carInfo2.acceleratorPedal);    //TODO steering wheel ratio depends on speed? sort of assuming this when mapping from input to steered wheels angle anyway.
         }
 
         if (guiParams.carMode == "car4"){
@@ -243,6 +244,9 @@ var overlaydisplay = (function(){
             displayTestLine("red",[500,400], [car4QuatTest2[0],car4QuatTest2[2]].map(xx=>xx*50));
             displayTestLine("green",[500,400], [car4QuatTest2[1],car4QuatTest2[3]].map(xx=>xx*50));
 
+            var totalSpeed = Math.hypot.apply(null, carInfo4.vel);
+            var speedMph = 2.236936 * totalSpeed;    //m/s to miles per hour
+            drawSpeedo(100, 300, 70, -0.6, Math.PI + 1.2, 201, 20, speedMph);
 
             function displayTestLine(color, centre, displacement){
                 overlaycontext.strokeStyle = color
@@ -302,9 +306,6 @@ var overlaydisplay = (function(){
         //print speed
         overlaycontext.font = "15px Arial";
         overlaycontext.fillText(currentSpeed.toFixed(1) + "mph",xPos - 30, yPos + 40);  //TODO dependence on radius
-
-
-        drawWheelAndPedals(carInfo2.steeringAngle * 10, carInfo2.brakePedal, carInfo2.acceleratorPedal);    //TODO steering wheel ratio depends on speed? sort of assuming this when mapping from input to steered wheels angle anyway.
     }
 
     function drawWheelAndPedals(wheelAng, brake, accelerator){
