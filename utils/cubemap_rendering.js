@@ -159,7 +159,7 @@ function renderViewUsingCmap(){
 
     var ratio = gl.viewportWidth/gl.viewportHeight;
     gl.uniform2f(activeShaderProgram.uniforms.uScaleXy, ratio*zoom, zoom);   //TODO apply zoom factor, (inverted?) screen dimens
-    gl.uniform2f(activeShaderProgram.uniforms.uOffsetXy, 0,-0.3333);
+    gl.uniform2f(activeShaderProgram.uniforms.uOffsetXy, 0,-guiParams.camera.centrePerspectiveShift);
 
 	gl.disable(gl.CULL_FACE);   //?? bodge to try to get rendering to work!!!
 
