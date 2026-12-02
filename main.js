@@ -886,7 +886,7 @@ function drawScene(frameTime){
 
     framerateCalculator.update(frameTime);
     
-    var elapsedTime;
+    var elapsedTime=0;
 
     if (lastFrameTime){
         var timeChange = frameTime-lastFrameTime;
