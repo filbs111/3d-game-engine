@@ -69,8 +69,8 @@ var lastGunRayHitPositions = [[0,0,0]];
 
 var cityBuffers={};
 var cityBvh={};
-var cityPosition=[-100,-7.5,0];
-var cityScale=20;
+var cityPosition=[-95,-5.5,-10];
+var cityScale=14;
 
 var torsoBuffers={};
 var rightThighBuffers={};
