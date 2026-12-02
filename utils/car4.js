@@ -1,4 +1,4 @@
-var wheelCentreHeight = -0.05;
+var wheelCentreHeight = -0.05;  // more -ve makes car taller
 
 var car4LastVel = [0,0,0];  //for acceleration measurement
 var car4MeasuredAcc = [0,0,0];
@@ -255,7 +255,9 @@ function processCar4Mechanics(timeChange){
 
         carForceTotal = vectorSum(carForceTotal, forceToAdd);
 
-        var torqueToAdd = crossProduct(thisWheelOffset, forceToAdd); //todo reuse code to add both linear and angular impuluse (used elsewhere for reaction forces)
+        var wheelContactPositionInCarFrame = vectorSum(thisWheelOffset, [0,-carInfo4.wheelExtensions[ww]-sphereCastSphereRad,0]);
+
+        var torqueToAdd = crossProduct(wheelContactPositionInCarFrame, forceToAdd); //todo reuse code to add both linear and angular impuluse (used elsewhere for reaction forces)
 
         carTorqueTotal = vectorSum(carTorqueTotal, torqueToAdd);
     }
