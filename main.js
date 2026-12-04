@@ -891,7 +891,7 @@ function drawScene(frameTime){
     
     var elapsedTime=0;
 
-    if (lastFrameTime){
+    if (lastFrameTime && cityBvh.isLoaded){
         var timeChange = frameTime-lastFrameTime;
 
         //prevent large time passing when switch back to tab
