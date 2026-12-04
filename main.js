@@ -1596,7 +1596,9 @@ function drawSingleScene(unmirroredCameraMat, mirrorInGroundPlane, eyeMat, third
 
 
     //mocap data
-    drawBiovisionAnimation(biovisionAnimation, frameTime, activeProg);
+    if (guiParams.drawBiovisionAnimation){
+        drawBiovisionAnimation(biovisionAnimation, frameTime, activeProg);
+    }
 
     //draw cars
     if (listerBuffers.isLoaded){
