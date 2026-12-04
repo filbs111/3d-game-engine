@@ -578,6 +578,9 @@ function iterateMechanics(timeChange){
     }
 
     playerVel[1] -= timeChange*timeChange*9.81/ 1_000_000;
+
+    playerVel[1] = Math.min(0.05,playerVel[1]);  //limit upward speed
+
     newPlayerY= Math.max( playerPos[1]+playerVel[1] , playerOnFloorHeight);
     playerVel[1] = newPlayerY - playerPos[1];
     playerPos[1] = newPlayerY;
