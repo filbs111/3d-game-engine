@@ -217,7 +217,11 @@ function processCar4Mechanics(timeChange){
         var tVectoringSign = (ww%2 == 0) ? 1:-1;
         var tVectoringThisWheel = tVectoringSign*carInfo4.steeringAngle;
 
-        var rollSpeedAccountingForBraking = wheelRollSpeed * (1- 0.13*brake + 0.2*accelerationFactorThisWheel + 0.5*tVectoringThisWheel);    //simple braking. tuned so just enough to get 1g deceleration
+        var tVectoringStrength = guiParams.car.torqueVectoringStrength;
+            //TODO apply angular damping using torque vectoring, tune for speed (guess more damping at higher speed, so have high speed stability and low speed agility)
+            //possibly should also tune torque vectoring for speed (of maybe torque vectoring not necessary if have less angular damping)
+
+        var rollSpeedAccountingForBraking = wheelRollSpeed * (1- 0.13*brake + 0.2*accelerationFactorThisWheel + tVectoringStrength*tVectoringThisWheel);    //simple braking. tuned so just enough to get 1g deceleration
             //since grip force prop to displacement, and displacement max prop to wheel loading, adding brake balance so that more heavily loaded wheels brake harder might be useful
 
         var velToSubtract = steerDir3d.map(xx=>xx*rollSpeedAccountingForBraking);  //TODO check sign
