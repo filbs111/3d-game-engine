@@ -25,7 +25,7 @@ var carInfo4 = {    //for testing 6dof movement, wheels/suspension that sense gr
 
     wheelExtensions : [1,1,1,1].map(xx=>xx*0.6),
 
-    sphereCastLength : 0.42,
+    //sphereCastLength : 0.42,
     springConstant: -40,
     damperConstant: 5000,
 
@@ -36,7 +36,7 @@ var carInfo4 = {    //for testing 6dof movement, wheels/suspension that sense gr
     brakePedal:0,
     acceleratorPedal:0
 }
-carInfo4.wheelExtensions = [1,1,1,1].map(xx=>xx*carInfo4.sphereCastLength);
+carInfo4.wheelExtensions = [1,1,1,1].map(xx=>xx*guiParams.car.suspensionSphereCastLength);
 carInfo4.wheelContactPointInCarFrameVelocities = [1,1,1,1].map(xx=>[0,0,0]);    //for debug display.
 carInfo4.wheelRollSpeeds = [0,0,0,0]; 
 carInfo4.patchFreewheelingVelocities = [1,1,1,1].map(xx=>[0,0,0]); 
@@ -102,7 +102,7 @@ function processCar4Mechanics(timeChange){
     testPoints.push({pos:vectorSum([0,0,1], pointAboveCar), color:[0,0,1]});  //z
     
 
-    var sphereCastLength = carInfo4.sphereCastLength;
+    var sphereCastLength = guiParams.car.suspensionSphereCastLength;
     var sphereCastSphereRad = 0.2;
 
     var newWheelExtensions = [];

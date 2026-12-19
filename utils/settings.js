@@ -31,7 +31,8 @@ var guiParams={
         brakeBias:.6,
         gravity:true,
         angularDrag:true,
-        torqueVectoringStrength:0.5
+        torqueVectoringStrength:0.5,
+        suspensionSphereCastLength:0.42
     },
     sun:{
         elevation:60,
@@ -84,6 +85,7 @@ function setupGui(){
     carFolder.add(guiParams.car, "gravity");
     carFolder.add(guiParams.car, "angularDrag");
     carFolder.add(guiParams.car, "torqueVectoringStrength", 0, 1, 0.1);
+    carFolder.add(guiParams.car, "suspensionSphereCastLength", 0.4, 0.6, 0.02);
 
     var sunFolder = gui.addFolder('sun');
     sunFolder.add(guiParams.sun, "elevation", -90, 90, 1);
