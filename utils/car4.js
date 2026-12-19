@@ -284,9 +284,9 @@ function processCar4Mechanics(timeChange){
     carInfo4.angVel = vectorSum(carInfo4.angVel, scaledTorqueImpulse);
 
     //just decay angvel for testing
-    if (guiParams.car.angularDrag){
-        carInfo4.angVel = carInfo4.angVel.map(xx=>xx*0.998);
-    }
+    var angularDragMultiplier = 1-guiParams.car.angularDrag;
+    carInfo4.angVel = carInfo4.angVel.map(xx=>xx*angularDragMultiplier);
+    
 
     var angImpulse = carInfo4.angVel.map(xx=>xx*timeChange*0.001);
 

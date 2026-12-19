@@ -30,7 +30,7 @@ var guiParams={
         drawWheelMarkers:false,
         brakeBias:.6,
         gravity:true,
-        angularDrag:true,
+        angularDrag:0.001,
         torqueVectoringStrength:0.5,
         suspensionSphereCastLength:0.42
     },
@@ -83,7 +83,7 @@ function setupGui(){
     carFolder.add(guiParams.car, "drawWheelMarkers");
     carFolder.add(guiParams.car, "brakeBias", .3, .7, .01);
     carFolder.add(guiParams.car, "gravity");
-    carFolder.add(guiParams.car, "angularDrag");
+    carFolder.add(guiParams.car, "angularDrag", 0, 0.002, 0.0005);
     carFolder.add(guiParams.car, "torqueVectoringStrength", 0, 1, 0.1);
     carFolder.add(guiParams.car, "suspensionSphereCastLength", 0.4, 0.6, 0.02);
 
