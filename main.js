@@ -560,6 +560,20 @@ function iterateMechanics(timeChange){
     playerAcc[0]-=playerVel[0]*0.001;
     playerAcc[2]-=playerVel[2]*0.001;
 
+    //add simple constant drag towards zero. linear for small speed to prevent oscillation
+    //intended to make control more direct at low speed
+    // TODO consider doing this by applying force to player capsule, make more physically reasoned -
+    
+    var playerVelMagSq = playerVel[0]*playerVel[0] + playerVel[2]*playerVel[2];
+    var someCritSpeed = 0.00025;
+    var someConstant = -0.0000025;
+    var playerVelForDecelSimple = Math.max(Math.sqrt(playerVelMagSq) , someCritSpeed);   //below some speed this acc linear
+    var playerAccXSimple = someConstant*playerVel[0]/playerVelForDecelSimple;
+    var playerAccZSimple = someConstant*playerVel[2]/playerVelForDecelSimple;
+
+    playerVel[2]+=timeChange*playerAccZSimple;
+    playerVel[0]+=timeChange*playerAccXSimple;
+
     playerVel[2]+=timeChange*playerAcc[2];
     playerVel[0]+=timeChange*playerAcc[0];
     gunTurn += timeChange*turnInput*0.005;
